@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import ch.youthfinance.ui.Icon?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ch.youthfinance.controller.AusgabenController" styleClass="view">
+    <HBox alignment="CENTER_LEFT" styleClass="header">
+        <Label text="Ausgaben" styleClass="header-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Profil" onAction="#onProfil" styleClass="btn-outline">
+            <graphic><Icon name="person"/></graphic>
+        </Button>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS" styleClass="view-scroll">
+        <VBox spacing="12" styleClass="content">
+            <VBox spacing="6" styleClass="card">
+                <Label text="Gesamtausgaben" styleClass="card-title"/>
+                <Label fx:id="lblGesamt" styleClass="big-amount"/>
+                <Label fx:id="lblZeitraum" styleClass="muted-caps"/>
+            </VBox>
+
+            <HBox spacing="12">
+                <VBox spacing="4" styleClass="card" HBox.hgrow="ALWAYS" prefWidth="0" maxWidth="Infinity">
+                    <Label text="Einnahmen" styleClass="muted"/>
+                    <Label fx:id="lblEinnahmen" styleClass="tile-value"/>
+                </VBox>
+                <VBox spacing="4" styleClass="card" HBox.hgrow="ALWAYS" prefWidth="0" maxWidth="Infinity">
+                    <Label text="Restbudget" styleClass="muted"/>
+                    <Label fx:id="lblRestbudget" styleClass="tile-value"/>
+                </VBox>
+            </HBox>
+
+            <Label text="Transaktionen finden" styleClass="section-title"/>
+
+            <HBox alignment="CENTER_LEFT" spacing="8" styleClass="search-box">
+                <Icon name="search"/>
+                <TextField fx:id="tfSuche" promptText="Händler oder Kategorie suchen"
+                           styleClass="field-input" HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <Button text="Zeitraum: aktueller Monat" onAction="#onZeitraum" styleClass="btn-outline, btn-block">
+                <graphic><Icon name="calendar"/></graphic>
+            </Button>
+            <ComboBox fx:id="cbKategorie" styleClass="filter-combo" maxWidth="Infinity"/>
+
+            <VBox spacing="4" styleClass="card">
+                <Label text="Transaktionsliste" styleClass="card-title"/>
+                <VBox fx:id="boxTransaktionen"/>
+            </VBox>
+
+            <VBox spacing="8" styleClass="card">
+                <Label text="Auswertung im gewählten Zeitraum" styleClass="card-title"/>
+                <BarChart fx:id="chart" legendVisible="false" animated="false"
+                          minHeight="210" prefHeight="210" categoryGap="24">
+                    <xAxis><CategoryAxis/></xAxis>
+                    <yAxis><NumberAxis label="CHF"/></yAxis>
+                </BarChart>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</VBox>

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import ch.youthfinance.ui.Icon?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ch.youthfinance.controller.SparzieleController" styleClass="view">
+    <HBox alignment="CENTER_LEFT" styleClass="header">
+        <Label text="Sparziele" styleClass="header-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Profil" onAction="#onProfil" styleClass="btn-outline">
+            <graphic><Icon name="person"/></graphic>
+        </Button>
+    </HBox>
+
+    <ScrollPane fx:id="scroll" fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS" styleClass="view-scroll">
+        <VBox spacing="12" styleClass="content">
+            <Label text="Bestehende Sparziele" styleClass="section-title"/>
+
+            <!-- Karten werden im Controller aus den Daten erzeugt -->
+            <VBox fx:id="boxZiele" spacing="12"/>
+
+            <VBox spacing="12" styleClass="card">
+                <Label fx:id="lblFormTitel" text="Neues Sparziel erfassen" styleClass="card-title"/>
+
+                <VBox spacing="4">
+                    <Label text="Name" styleClass="field-label"/>
+                    <HBox alignment="CENTER_LEFT" spacing="8" styleClass="field-box">
+                        <Icon name="edit"/>
+                        <TextField fx:id="tfName" promptText="[Name]" styleClass="field-input" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="4">
+                    <Label text="Zielbetrag" styleClass="field-label"/>
+                    <HBox alignment="CENTER_LEFT" spacing="8" styleClass="field-box">
+                        <Icon name="edit"/>
+                        <TextField fx:id="tfZielbetrag" promptText="[Zielbetrag in CHF]" styleClass="field-input" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="4">
+                    <Label text="Zieldatum" styleClass="field-label"/>
+                    <HBox alignment="CENTER_LEFT" spacing="8" styleClass="field-box">
+                        <Icon name="calendar"/>
+                        <TextField fx:id="tfZieldatum" promptText="[Zieldatum · TT.MM.JJJJ]" styleClass="field-input" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="4">
+                    <Label text="Monatlicher Sparbetrag" styleClass="field-label"/>
+                    <HBox alignment="CENTER_LEFT" spacing="8" styleClass="field-box">
+                        <Icon name="edit"/>
+                        <TextField fx:id="tfSparbetrag" promptText="CHF [BERECHNETER BETRAG] / Monat" styleClass="field-input" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <Label text="Automatisch aus Zielbetrag und Zieldatum berechnet. Du kannst den Betrag anpassen."
+                           wrapText="true" styleClass="muted"/>
+                </VBox>
+
+                <VBox spacing="4">
+                    <Label text="Kategorie" styleClass="field-label"/>
+                    <ComboBox fx:id="cbKategorie" promptText="[Kategorie]" styleClass="field-combo" maxWidth="Infinity"/>
+                </VBox>
+
+                <Label fx:id="lblMeldung" wrapText="true" visible="false"/>
+
+                <Button text="Speichern" onAction="#onSpeichern" styleClass="btn-primary, btn-block">
+                    <graphic><Icon name="check"/></graphic>
+                </Button>
+                <Button text="Abbrechen" onAction="#onAbbrechen" styleClass="btn-outline, btn-block">
+                    <graphic><Icon name="close"/></graphic>
+                </Button>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</VBox>

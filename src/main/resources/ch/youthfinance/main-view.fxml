@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import ch.youthfinance.ui.Icon?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+
+<BorderPane fx:id="root" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ch.youthfinance.controller.MainController"
+            stylesheets="@style.css" styleClass="app-root">
+    <bottom>
+        <HBox spacing="8" styleClass="nav-bar">
+            <Button fx:id="btnDashboard" text="Dashboard" contentDisplay="TOP" onAction="#onDashboard"
+                    styleClass="nav-button" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <graphic><Icon name="home" size="20"/></graphic>
+            </Button>
+            <Button fx:id="btnAusgaben" text="Ausgaben" contentDisplay="TOP" onAction="#onAusgaben"
+                    styleClass="nav-button" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <graphic><Icon name="list" size="20"/></graphic>
+            </Button>
+            <Button fx:id="btnSparziele" text="Sparziele" contentDisplay="TOP" onAction="#onSparziele"
+                    styleClass="nav-button" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                <graphic><Icon name="target" size="20"/></graphic>
+            </Button>
+        </HBox>
+    </bottom>
+</BorderPane>
