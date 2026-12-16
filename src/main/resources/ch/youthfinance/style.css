@@ -1,0 +1,199 @@
+/* ===== YouthFinance – Farben =====
+   Blau  = klickbar / Aktionen (Verbesserung 2: Akzentfarbe nur für Bedienelemente)
+   Grün  = Fortschritt und Einnahmen
+   Grau  = Information */
+.root {
+    -yf-primary: #2F5BEA;
+    -yf-primary-dark: #2447C0;
+    -yf-primary-soft: #E8EEFD;
+    -yf-bg: #F3F5F8;
+    -yf-border: #D3DAE3;
+    -yf-text: #18212B;
+    -yf-muted: #66727F;
+    -yf-success: #1F9D63;
+    -yf-danger: #C8452D;
+    -yf-track: #DCE2EA;
+    -yf-hero: #E6F5EE;
+
+    -fx-font-family: "Segoe UI", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: -yf-bg;
+}
+
+/* ===== Layout ===== */
+.view { -fx-background-color: -yf-bg; }
+.header {
+    -fx-background-color: white;
+    -fx-border-color: -yf-border;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 14 16 14 16;
+}
+.header-title { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: -yf-text; }
+.content { -fx-padding: 16; }
+.view-scroll, .view-scroll > .viewport { -fx-background-color: transparent; }
+.view-scroll { -fx-padding: 0; }
+
+.card {
+    -fx-background-color: white;
+    -fx-border-color: -yf-border;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 14;
+}
+.hero-card { -fx-background-color: -yf-hero; -fx-border-color: #BFE3D0; }
+
+/* ===== Texte ===== */
+.label { -fx-text-fill: -yf-text; }
+.card-title { -fx-font-size: 16px; -fx-font-weight: bold; }
+.card-label-bold { -fx-font-weight: bold; }
+.section-title { -fx-font-size: 15px; -fx-font-weight: bold; -fx-padding: 4 0 0 0; }
+.hero-amount { -fx-font-size: 32px; -fx-font-weight: bold; }
+.big-amount { -fx-font-size: 24px; -fx-font-weight: bold; }
+.tile-value { -fx-font-size: 17px; -fx-font-weight: bold; }
+.muted { -fx-text-fill: -yf-muted; -fx-font-size: 12.5px; }
+.muted-caps { -fx-text-fill: -yf-muted; -fx-font-size: 11px; }
+.field-label { -fx-font-size: 13px; }
+
+/* ===== Buttons (einheitlicher Stil, Verbesserung 2) ===== */
+.btn-outline, .btn-primary {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 10 14 10 14;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 8;
+}
+.btn-outline {
+    -fx-background-color: white;
+    -fx-border-color: -yf-primary;
+    -fx-border-width: 1.2;
+    -fx-text-fill: -yf-primary;
+}
+.btn-outline:hover { -fx-background-color: -yf-primary-soft; }
+.btn-outline:pressed { -fx-background-color: #D5E0FB; }
+.btn-primary {
+    -fx-background-color: -yf-primary;
+    -fx-border-color: -yf-primary;
+    -fx-text-fill: white;
+}
+.btn-primary:hover { -fx-background-color: -yf-primary-dark; }
+.btn-block { -fx-max-width: infinity; }
+.btn-small { -fx-padding: 6 10 6 10; -fx-font-size: 13px; }
+
+/* ===== Icons ===== */
+.icon { -fx-background-color: -yf-primary; }
+.btn-primary .icon, .nav-button-active .icon { -fx-background-color: white; }
+.field-box .icon, .search-box .icon { -fx-background-color: -yf-muted; }
+.search-box .icon { -fx-background-color: -yf-primary; }
+
+/* ===== Navigation unten (Verbesserung 1: Text + aktive Seite) ===== */
+.nav-bar {
+    -fx-background-color: white;
+    -fx-border-color: -yf-border;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 8 12 12 12;
+}
+.nav-button {
+    -fx-background-color: white;
+    -fx-border-color: -yf-border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-text-fill: -yf-primary;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 0 8 0;
+    -fx-graphic-text-gap: 4;
+    -fx-cursor: hand;
+}
+.nav-button:hover { -fx-background-color: -yf-primary-soft; }
+.nav-button-active, .nav-button-active:hover {
+    -fx-background-color: -yf-primary;
+    -fx-border-color: -yf-primary;
+    -fx-text-fill: white;
+}
+
+/* ===== Eingabefelder ===== */
+.field-box, .search-box {
+    -fx-background-color: white;
+    -fx-border-color: -yf-border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 0 12 0 12;
+    -fx-min-height: 40;
+    -fx-pref-height: 40;
+}
+.search-box { -fx-border-color: -yf-primary; -fx-border-width: 1.2; }
+.field-input, .field-input:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-padding: 0;
+    -fx-text-fill: -yf-text;
+    -fx-prompt-text-fill: #8A95A1;
+    -fx-highlight-fill: #BFD0FA;
+}
+.field-combo, .field-combo:focused, .field-combo:hover {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-border-color: -yf-border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-pref-height: 40;
+    -fx-max-width: infinity;
+}
+.field-combo > .list-cell { -fx-text-fill: -yf-text; -fx-padding: 0 12 0 12; }
+.filter-combo, .filter-combo:focused {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-border-color: -yf-primary;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-pref-height: 42;
+    -fx-max-width: infinity;
+    -fx-cursor: hand;
+}
+.filter-combo:hover { -fx-background-color: -yf-primary-soft; }
+.filter-combo > .list-cell {
+    -fx-text-fill: -yf-primary;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+    -fx-graphic-text-gap: 8;
+}
+.filter-combo > .arrow-button > .arrow { -fx-background-color: -yf-primary; }
+
+/* ===== Meldungen ===== */
+.msg-ok { -fx-text-fill: -yf-success; -fx-font-weight: bold; }
+.msg-error { -fx-text-fill: -yf-danger; -fx-font-weight: bold; }
+
+/* ===== Transaktionsliste ===== */
+.tx-row {
+    -fx-padding: 10 0 8 0;
+    -fx-border-color: transparent transparent -yf-border transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.row-title { -fx-font-size: 14px; }
+.row-meta { -fx-font-size: 12px; -fx-text-fill: -yf-muted; }
+.row-amount { -fx-font-size: 14px; -fx-font-weight: bold; }
+.amount-in { -fx-text-fill: -yf-success; }
+
+/* ===== Fortschrittsbalken (grün = Fortschritt) ===== */
+.progress-bar { -fx-pref-height: 10; -fx-min-height: 10; }
+.progress-bar > .track {
+    -fx-background-color: -yf-track;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+}
+.progress-bar > .bar {
+    -fx-background-color: -yf-success;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+    -fx-padding: 5;
+}
+
+/* ===== Diagramm ===== */
+.chart-plot-background { -fx-background-color: transparent; }
+.chart-vertical-grid-lines { -fx-stroke: transparent; }
+.chart-horizontal-grid-lines { -fx-stroke: #E6EAF0; }
+.default-color0.chart-bar { -fx-bar-fill: #5B7C99; }
+.axis { -fx-tick-label-fill: -yf-muted; }
