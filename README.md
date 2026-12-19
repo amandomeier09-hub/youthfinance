@@ -12,6 +12,8 @@ Start: `mvn javafx:run` oder in IntelliJ die Klasse `ch.youthfinance.Launcher` a
 - `ui/Icon`: SVG-Icons, in FXML als `<Icon name="home"/>`
 - `util/Fmt`: Formatierung/Parsing (1’200.00, TT.MM.JJJJ)
 - `resources/ch/youthfinance/*.fxml`, `style.css`
+- `docs/soll-ist/`: Vergleich Skizze (Soll) und App (Ist) pro Ansicht, je mit `-skizze-original` und `-skizze-ueberarbeitet`
+- `docs/ordnerstruktur.md`: Verzeichnisbaum, Ablage- und Namensregeln
 
 ## Umgesetzte Verbesserungen
 1. Navigation mit Icon + Text, aktive Seite ausgefüllt
